@@ -1,0 +1,15 @@
+name: report-chapter1
+version: 1.0.0
+description: 立项报告 Chapter1（企业概览）— 企业基本情况一览 + 企业历史沿革及重大事件，基于 QCC MCP 结构化取数
+author: Hermes 立项报告项目组
+provides_tools: []
+provides_hooks: []
+requires_env:
+  - name: QCC_API_KEY
+    description: 企查查智能体数据平台 API Key（与 QCC MCP 共用）
+    url: https://agent.qcc.com/guide
+    secret: true
+  - name: TAVILY_API_KEY
+    description: Tavily Web Search API Key（QCC 无覆盖字段的 web_search 兜底）
+    url: https://tavily.com
+    secret: true

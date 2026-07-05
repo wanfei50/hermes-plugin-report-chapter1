@@ -1,0 +1,50 @@
+# 将以下片段合并到 ~/.hermes/config.yaml
+# 参考：https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp
+#       https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins
+
+# --- 1. 启用插件（第三方插件默认 opt-in）---
+plugins:
+  enabled:
+    - report-chapter1
+
+# --- 2. 让 Skill Bundle 能扫描到插件自带的 skills 目录 ---
+skills:
+  external_dirs:
+    - "${HERMES_HOME}/plugins/report-chapter1/skills"
+
+# --- 3. 企查查 QCC MCP（6 个 HTTP Server）---
+# API Key 写在 ~/.hermes/.env：QCC_API_KEY=你的密钥
+# 获取：https://agent.qcc.com/guide
+mcp_servers:
+  qcc-company:
+    url: "https://agent.qcc.com/mcp/company/stream"
+    headers:
+      Authorization: "Bearer ${QCC_API_KEY}"
+    supports_parallel_tool_calls: true
+  qcc-risk:
+    url: "https://agent.qcc.com/mcp/risk/stream"
+    headers:
+      Authorization: "Bearer ${QCC_API_KEY}"
+    supports_parallel_tool_calls: true
+  qcc-operation:
+    url: "https://agent.qcc.com/mcp/operation/stream"
+    headers:
+      Authorization: "Bearer ${QCC_API_KEY}"
+    supports_parallel_tool_calls: true
+  qcc-ipr:
+    url: "https://agent.qcc.com/mcp/ipr/stream"
+    headers:
+      Authorization: "Bearer ${QCC_API_KEY}"
+    supports_parallel_tool_calls: true
+  qcc-executive:
+    url: "https://agent.qcc.com/mcp/executive/stream"
+    headers:
+      Authorization: "Bearer ${QCC_API_KEY}"
+    supports_parallel_tool_calls: true
+  # 历史信息服务需单独授权；未购买可保持 disabled
+  qcc-history:
+    url: "https://agent.qcc.com/mcp/history/stream"
+    headers:
+      Authorization: "Bearer ${QCC_API_KEY}"
+    supports_parallel_tool_calls: true
+    enabled: false
