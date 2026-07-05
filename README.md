@@ -31,7 +31,7 @@ Hermes Agent 插件：生成立项报告 **第一章《企业概览》**（1.1 �
 
 ```bash
 # 仓库根目录即插件目录（含 plugin.yaml）
-hermes plugins install <你的GitHub用户名>/hermes-plugin-report-chapter1 --enable
+hermes plugins install wanfei50/hermes-plugin-report-chapter1 --enable
 ```
 
 若插件在仓库子目录，使用子路径语法：
@@ -161,14 +161,14 @@ hermes-plugin-report-chapter1/     # 仓库根 = 插件根（hermes plugins inst
    git init
    git add .
    git commit -m "feat: initial report-chapter1 plugin release"
-   git remote add origin https://github.com/<你的用户名>/hermes-plugin-report-chapter1.git
+   git remote add origin https://github.com/wanfei50/hermes-plugin-report-chapter1.git
    git push -u origin main
    ```
 
 2. 告知用户安装命令：
 
    ```bash
-   hermes plugins install <你的用户名>/hermes-plugin-report-chapter1 --enable
+   hermes plugins install wanfei50/hermes-plugin-report-chapter1 --enable
    hermes report-chapter1 setup
    ```
 
